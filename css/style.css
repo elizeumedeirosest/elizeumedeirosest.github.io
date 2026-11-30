@@ -4960,3 +4960,82 @@ body.dark #hero {
 }
 
 /* ══════════════════════════════════════════════════════ */
+
+
+/* ══════════════════════════════════════════════════════
+   SURGICAL CSS v5 — WHITE ICONS & BADGES + ACCORDION FIX
+   ══════════════════════════════════════════════════════ */
+
+/* Fundo dos ícones das categorias de certificados: BRANCO */
+.cert-drawer-icon,
+.cert-drawer.is-featured-honor .cert-drawer-icon {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(0,0,0,0.08) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05) !important;
+}
+[data-theme="dark"] .cert-drawer-icon,
+[data-theme="dark"] .cert-drawer.is-featured-honor .cert-drawer-icon {
+  background: #1c2234 !important;
+  border-color: rgba(255,255,255,0.12) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
+}
+
+/* Fundo dos tipos/badges acima do título nos certificados: BRANCO */
+.pub-badge-top {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(0,0,0,0.09) !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03) !important;
+  color: var(--ink, #1e293b) !important;
+  font-weight: 600 !important;
+}
+.pub-badge-top.blue {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(37,99,235,0.3) !important;
+  color: var(--blue, #2563eb) !important;
+}
+[data-theme="dark"] .pub-badge-top {
+  background: #181d2c !important;
+  border-color: rgba(255,255,255,0.12) !important;
+  color: #cbd5e1 !important;
+}
+[data-theme="dark"] .pub-badge-top.blue {
+  background: #181d2c !important;
+  border-color: rgba(96,165,250,0.35) !important;
+  color: #60a5fa !important;
+}
+
+/* Fundo dos badges de horas / tags inferiores: BRANCO */
+.pub-hours {
+  background: #ffffff !important;
+  border: 1px solid rgba(0,0,0,0.08) !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+}
+[data-theme="dark"] .pub-hours {
+  background: #181d2c !important;
+  border-color: rgba(255,255,255,0.1) !important;
+}
+
+/* Garantir que todos os drawers minimizam suavemente quando não estiver hover ou is-open */
+.cert-drawer-body {
+  display: grid !important;
+  grid-template-rows: 0fr !important;
+  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.cert-drawer:hover .cert-drawer-body,
+.cert-drawer.is-open .cert-drawer-body {
+  grid-template-rows: 1fr !important;
+}
+.cert-drawer-content {
+  overflow: hidden !important;
+}
+
+/* Chevron gira no hover e no is-open */
+.cert-drawer .cert-drawer-chevron {
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s !important;
+  transform: rotate(0deg) !important;
+}
+.cert-drawer:hover .cert-drawer-chevron,
+.cert-drawer.is-open .cert-drawer-chevron {
+  transform: rotate(180deg) !important;
+  background: #1d4ed8 !important;
+}

@@ -642,3 +642,16 @@
     });
   });
 })();
+
+  // Expansão e recolhimento perfeito no hover para todas as gavetas de certificados
+  (function initCertHover() {
+    var drawers = document.querySelectorAll('.cert-drawer');
+    drawers.forEach(function (drawer) {
+      drawer.addEventListener('mouseenter', function () {
+        drawer.classList.add('is-open');
+      });
+      drawer.addEventListener('mouseleave', function () {
+        drawer.classList.remove('is-open');
+      });
+    });
+  })();
