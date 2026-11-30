@@ -4609,3 +4609,354 @@ body.dark #hero {
   border-radius: 999px;
 }
 /* ── end MEGA-PATCH additions ── */
+
+
+/* ════════════════════════════════════════
+   PATCH v3 — UI polish total
+   ════════════════════════════════════════ */
+
+/* ── proj-grid-ocard: ocards dentro do proj-grid destaque ── */
+.proj-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.proj-grid-ocard {
+  flex: 1 1 calc(33.333% - 1rem);
+  min-width: 260px;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .proj-grid-ocard { flex: 1 1 calc(50% - 0.75rem); }
+}
+@media (max-width: 600px) {
+  .proj-grid-ocard { flex: 1 1 100%; }
+}
+
+/* ── Certificados: drawer header azul + setinha branca ── */
+.cert-drawer-header {
+  font-family: 'DM Sans', 'Inter', system-ui, sans-serif !important;
+  letter-spacing: -0.01em;
+}
+.cert-drawer-title {
+  font-family: 'DM Sans', 'Space Grotesk', 'Inter', system-ui, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  letter-spacing: -0.02em;
+  color: var(--white, #fff) !important;
+}
+.cert-drawer-count {
+  color: rgba(255,255,255,0.75) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+}
+.cert-drawer-sub {
+  color: rgba(255,255,255,0.65) !important;
+}
+.cert-drawer-chevron svg {
+  stroke: #fff !important;
+}
+
+/* ── pub-item (cards dentro dos drawers): branco + hover lift ── */
+.pub-item {
+  background: var(--white, #fff) !important;
+  border: 1px solid rgba(0,0,0,0.07) !important;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05) !important;
+  border-radius: 0.85rem !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+  cursor: default;
+}
+.pub-item:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 6px 20px rgba(37,99,235,0.1) !important;
+}
+[data-theme="dark"] .pub-item {
+  background: var(--card, #131722) !important;
+  border-color: rgba(255,255,255,0.08) !important;
+}
+[data-theme="dark"] .pub-item:hover {
+  box-shadow: 0 6px 20px rgba(96,165,250,0.12) !important;
+}
+
+/* ── pub-title: fonte customizada e cor azul ── */
+.pub-title {
+  font-family: 'DM Sans', 'Space Grotesk', 'Inter', system-ui, sans-serif !important;
+  font-weight: 700 !important;
+  color: var(--blue, #2563eb) !important;
+  letter-spacing: -0.015em;
+}
+[data-theme="dark"] .pub-title {
+  color: #60a5fa !important;
+}
+
+/* ── pub-arrow-btn: discreta (como ocard-arrow-icon) ── */
+.pub-arrow-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 1.75rem !important;
+  height: 1.75rem !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: var(--muted, #94a3b8) !important;
+  border: 1px solid rgba(0,0,0,0.1) !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  transition: background 0.15s, color 0.15s, border-color 0.15s !important;
+}
+.pub-arrow-btn:hover {
+  background: var(--blue, #2563eb) !important;
+  color: #fff !important;
+  border-color: var(--blue, #2563eb) !important;
+}
+[data-theme="dark"] .pub-arrow-btn {
+  border-color: rgba(255,255,255,0.12) !important;
+  color: rgba(255,255,255,0.5) !important;
+}
+
+/* ── Certificados: categoria hover expande (CSS hover) ── */
+/* Quando mouse está sobre o drawer-header, expandir body */
+.cert-drawer:not(.is-open) .cert-drawer-header:hover + .cert-drawer-body,
+.cert-drawer:not(.is-open) .cert-drawer-header:focus + .cert-drawer-body {
+  max-height: 2000px !important;
+  opacity: 1 !important;
+}
+
+/* ── ocard e proj-grid-ocard: hover lift igual projetos ── */
+.ocard:hover,
+.proj-grid-ocard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 32px rgba(37,99,235,0.12);
+}
+
+/* ── proj-gh-card: estilo extra para cards GitHub destaque ── */
+.proj-gh-card {
+  border-left: 3px solid var(--blue, #2563eb);
+}
+
+/* ── Remover estrelas amarelas de qualquer lugar ── */
+.cert-filter-btn .star-gold,
+.gold-star {
+  display: none;
+}
+
+/* ── sbox-n-star SVG alinhado ── */
+.sbox-n-star {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* ══ end PATCH v3 ══ */
+
+
+/* ══════════════════════════════════════════════════════
+   PATCH v4 — APPLE HIGH-END POLISH (PROJETOS & CERTIFICADOS)
+   ══════════════════════════════════════════════════════ */
+
+/* ── Typography & Google Fonts fallback ── */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Stats Band: Alinhamento perfeito da estrela azul ── */
+.sbox-n {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.35rem !important;
+}
+
+/* ── Projetos: .ocard no grid de destaques ── */
+.outros-grid .ocard {
+  min-height: 190px;
+}
+
+/* ── Certificados Drawers: Apple System styling ── */
+.cert-drawer {
+  border: 1px solid var(--border) !important;
+  border-radius: 18px !important;
+  background: var(--white, #ffffff) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04) !important;
+  overflow: hidden !important;
+  transition: border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s, transform 0.28s !important;
+  margin-bottom: 1.25rem !important;
+}
+[data-theme="dark"] .cert-drawer {
+  background: var(--card, #0f1320) !important;
+  border-color: rgba(255,255,255,0.08) !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4) !important;
+}
+.cert-drawer:hover {
+  border-color: rgba(37, 99, 235, 0.35) !important;
+  box-shadow: 0 8px 32px rgba(37, 99, 235, 0.1) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Drawer Header */
+.cert-drawer-header {
+  width: 100% !important;
+  padding: 1.25rem 1.6rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  user-select: none !important;
+}
+
+/* Category Title: Apple Custom Font, White / High Contrast */
+.cert-drawer-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 1.08rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink, #0f172a) !important;
+}
+[data-theme="dark"] .cert-drawer-title {
+  color: #ffffff !important;
+}
+
+/* Category Count Badge: Blue highlight, High Contrast */
+.cert-drawer-count {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  padding: 0.25rem 0.65rem !important;
+  border-radius: 999px !important;
+  background: rgba(37, 99, 235, 0.12) !important;
+  color: var(--blue, #2563eb) !important;
+  border: 1px solid rgba(37, 99, 235, 0.25) !important;
+}
+[data-theme="dark"] .cert-drawer-count {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #93c5fd !important;
+  border-color: rgba(147, 197, 253, 0.3) !important;
+}
+
+/* Chevron Button: Circular Blue, White Arrow */
+.cert-drawer-chevron {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: var(--blue, #2563eb) !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s !important;
+  border: none !important;
+}
+.cert-drawer-chevron svg {
+  stroke: #ffffff !important;
+  stroke-width: 2.5 !important;
+}
+.cert-drawer:hover .cert-drawer-chevron,
+.cert-drawer.is-open .cert-drawer-chevron {
+  transform: rotate(180deg) !important;
+  background: #1d4ed8 !important;
+}
+
+/* Accordion Expand on Hover (like Tech Stack sk2-card) */
+.cert-drawer-body {
+  display: grid !important;
+  grid-template-rows: 0fr !important;
+  transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.cert-drawer:hover .cert-drawer-body,
+.cert-drawer.is-open .cert-drawer-body {
+  grid-template-rows: 1fr !important;
+}
+.cert-drawer-content {
+  overflow: hidden !important;
+  padding: 0 1.6rem !important;
+  transition: padding 0.38s ease !important;
+}
+.cert-drawer:hover .cert-drawer-content,
+.cert-drawer.is-open .cert-drawer-content {
+  padding: 0.5rem 1.6rem 1.6rem 1.6rem !important;
+}
+
+/* ── Certificate Cards (.pub-item): White, Hover Lift like ocard ── */
+.pub-item {
+  background: var(--white, #ffffff) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 14px !important;
+  padding: 1.25rem 1.35rem !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s, border-color 0.25s !important;
+  position: relative !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  cursor: pointer !important;
+}
+[data-theme="dark"] .pub-item {
+  background: var(--card, #131722) !important;
+  border-color: rgba(255,255,255,0.08) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3) !important;
+}
+.pub-item::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 2px !important;
+  background: linear-gradient(90deg, var(--blue, #2563eb), #06b6d4) !important;
+  transform: scaleX(0) !important;
+  transform-origin: left !important;
+  transition: transform 0.35s ease !important;
+}
+.pub-item:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 30px rgba(37,99,235,0.12) !important;
+  border-color: rgba(37,99,235,0.3) !important;
+}
+.pub-item:hover::after {
+  transform: scaleX(1) !important;
+}
+
+/* Certificate Title: Typography & Color */
+.pub-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important;
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  color: var(--blue, #2563eb) !important;
+  letter-spacing: -0.015em !important;
+  margin-bottom: 0.35rem !important;
+}
+[data-theme="dark"] .pub-title {
+  color: #60a5fa !important;
+}
+
+/* Discrete Action Arrow inside Certificate: Matches ocard-arrow-icon */
+.pub-arrow-btn {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  border: 1.5px solid color-mix(in srgb, var(--blue, #2563eb) 35%, transparent) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--blue, #2563eb) !important;
+  background: transparent !important;
+  opacity: 0.7 !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+  transition: opacity 0.22s, transform 0.22s, background 0.22s, color 0.22s, border-color 0.22s !important;
+}
+.pub-item:hover .pub-arrow-btn {
+  opacity: 1 !important;
+  background: var(--blue, #2563eb) !important;
+  color: #ffffff !important;
+  border-color: var(--blue, #2563eb) !important;
+  transform: translateY(0) scale(1.08) !important;
+}
+
+/* ══════════════════════════════════════════════════════ */
