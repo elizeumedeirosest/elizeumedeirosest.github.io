@@ -595,3 +595,50 @@
     });
   });
 })();
+
+
+/* ══════════════════════════════════════
+   APPLE CERTIFICATES EXPANDABLE DRAWERS & FILTERS
+══════════════════════════════════════ */
+(function () {
+  window.toggleCertDrawer = function (drawerId) {
+    var drawer = document.getElementById(drawerId);
+    if (!drawer) return;
+    drawer.classList.toggle('is-open');
+  };
+
+  window.filterCertCategory = function (category, btn) {
+    document.querySelectorAll('.cert-filter-btn').forEach(function (b) {
+      b.classList.remove('active');
+    });
+    if (btn) btn.classList.add('active');
+
+    var drawers = document.querySelectorAll('.cert-drawer');
+    drawers.forEach(function (drawer) {
+      if (category === 'all') {
+        drawer.style.display = 'block';
+      } else {
+        var drawerCat = drawer.getAttribute('data-category');
+        if (drawerCat === category || (category === 'honor' && drawer.classList.contains('is-featured-honor'))) {
+          drawer.style.display = 'block';
+          drawer.classList.add('is-open');
+        } else {
+          drawer.style.display = 'none';
+        }
+      }
+    });
+  };
+
+  // Also support hover expansion if preferred
+  document.addEventListener('DOMContentLoaded', function () {
+    var drawers = document.querySelectorAll('.cert-drawer');
+    drawers.forEach(function (drawer) {
+      drawer.addEventListener('mouseenter', function () {
+        drawer.classList.add('is-hovered');
+      });
+      drawer.addEventListener('mouseleave', function () {
+        drawer.classList.remove('is-hovered');
+      });
+    });
+  });
+})();
