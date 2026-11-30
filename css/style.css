@@ -4488,3 +4488,124 @@ body.dark #hero {
     height: 17px;
   }
 }
+
+
+/* ── MEGA-PATCH additions ── */
+
+/* pub-item: fundo branco com sombra, sem cinza */
+.pub-item {
+  background: var(--white, #fff) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07) !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+}
+[data-theme="dark"] .pub-item {
+  background: var(--card, #131722) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3) !important;
+  border: 1px solid rgba(255,255,255,0.07) !important;
+}
+
+/* pub-badge-top.blue — Menção Honrosa azul */
+.pub-badge-top.blue {
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--blue, #2563eb);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+}
+
+/* pub-title: nome do certificado em azul para destacar */
+.pub-title {
+  color: var(--blue, #2563eb) !important;
+  font-weight: 600;
+}
+[data-theme="dark"] .pub-title {
+  color: #60a5fa !important;
+}
+
+/* pub-arrow-btn: botão circular de seta para ver certificado */
+.pub-arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--blue, #2563eb);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.18s, transform 0.15s;
+}
+.pub-arrow-btn:hover {
+  background: #1d4ed8;
+  transform: scale(1.08);
+}
+[data-theme="dark"] .pub-arrow-btn {
+  background: #3b82f6;
+}
+
+/* cert-drawer-action-text: ocultar texto "Expandir / Recolher" */
+.cert-drawer-action-text {
+  display: none !important;
+}
+
+/* ── PIBIC PAIR GRID ── */
+.pibic-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 768px) {
+  .pibic-pair-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* pcard-pibic: card menor para os projetos PIBIC */
+.pcard-pibic {
+  background: var(--white, #fff);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  border-radius: 1.25rem;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.pcard-pibic:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(37, 99, 235, 0.14);
+}
+[data-theme="dark"] .pcard-pibic {
+  background: var(--card, #131722);
+  border-color: rgba(96, 165, 250, 0.15);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* pibic-label: badge PIBIC/CNPq no topo do card */
+.pibic-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue, #2563eb);
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+/* pibic-status: badge "Em Andamento" verde */
+.pibic-status {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+/* ── end MEGA-PATCH additions ── */
