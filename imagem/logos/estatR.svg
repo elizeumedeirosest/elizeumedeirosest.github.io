@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 70" width="170" height="54">
+  <style>
+    .t-black { fill: #0f172a; font-family: Inter, Arial, sans-serif; font-weight: 800; font-size: 72px; letter-spacing: -2px; }
+    .t-blue { fill: #0071e3; font-family: Inter, Arial, sans-serif; font-weight: 800; font-size: 72px; letter-spacing: -2px; }
+  </style>
+  <text x="110" y="54" text-anchor="middle">
+    <tspan class="t-black">estat</tspan><tspan class="t-blue">R</tspan>
+  </text>
+</svg>

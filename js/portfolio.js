@@ -1,6 +1,6 @@
-/* ══════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    portfolio.js — Elizeu Medeiros (Enhanced)
-══════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 /* ── DARK MODE ── */
 (function () {
@@ -97,13 +97,13 @@
   });
 })();
 
-/* ══════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    PROJECT CARDS — Scroll reveal (grid original)
-══════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 (function () {
-  /* ══════════════════════════════════════
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    PROJECT CARDS — Scroll reveal
-══════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
   (function () {
     var obs = new IntersectionObserver(
       function (entries) {
@@ -127,9 +127,9 @@
     });
   })();
 
-  /* ══════════════════════════════════════
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    SKILL BARS
-══════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
   (function () {
     var bars = document.getElementById("skillBars");
     if (!bars) return;
@@ -149,9 +149,9 @@
     ).observe(bars);
   })();
 
-  /* ══════════════════════════════════════
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    STATS COUNTER ANIMATION
-══════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
   (function () {
     var statsBand = document.querySelector(".stats-band");
     if (!statsBand) return;
@@ -188,9 +188,9 @@
     ).observe(statsBand);
   })();
 
-  /* ══════════════════════════════════════
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    SECTION TITLE REVEAL (char by char)
-══════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
   (function () {
     document.querySelectorAll(".sec-h").forEach(function (h) {
       h.classList.add("title-reveal");
@@ -211,9 +211,9 @@
     });
   })();
 
-  /* ══════════════════════════════════════
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    TIMELINE STAGGER REVEAL
-══════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
   (function () {
     var items = document.querySelectorAll(".t-item");
     var obs = new IntersectionObserver(
@@ -233,9 +233,9 @@
     });
   })();
 
-  /* ══════════════════════════════════════
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    SK-CARD FLIP HOVER REVEAL
-══════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
   (function () {
     var obs = new IntersectionObserver(
       function (entries) {
@@ -255,9 +255,9 @@
     });
   })();
 
-  /* ══════════════════════════════════════
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    CERTIFICATIONS STAGGER
-══════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
   (function () {
     var obs = new IntersectionObserver(
       function (entries) {
@@ -277,11 +277,11 @@
     });
   })();
 
-  /* ══════════════════════════════════════
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    HERO — SCRAMBLE DECODER
-   Usa só letras latinas maiúsculas → mesma fonte, mesmas métricas,
+   Usa só letras latinas maiúsculas â†’ mesma fonte, mesmas métricas,
    zero layout shift durante a animação.
-══════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
   (function () {
     // Só letras latinas maiúsculas — mesma font-family do hero-name (serif)
     // Garante que nenhum glyph use fallback de sistema com métricas diferentes
@@ -364,9 +364,9 @@
 
 })();
 
-/* ══════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    MODAL
-══════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 (function () {
   var overlay = document.getElementById("fileModal");
   var iframe = document.getElementById("modalIframe");
@@ -493,9 +493,9 @@
   });
 })();
 
-/* ══════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    TIMELINE ALTERNADA — SCROLL PROGRESS
-══════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 (function () {
   var progressLine = document.querySelector(".timeline-progress-line");
   var progressContainer = document.querySelector(
@@ -558,9 +558,9 @@
   updateTimelineProgress();
 })();
 
-/* ══════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    TIMELINE ALTERNADA — ITEM REVEAL
-══════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 (function () {
   var obs = new IntersectionObserver(
     function (entries) {
@@ -582,9 +582,9 @@
 
 /* cursor padrão do sistema */
 
-/* ══════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    SK2 ACCORDION — TECH STACK (HOVER)
-══════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 (function () {
   document.querySelectorAll(".sk2-card").forEach(function (card) {
     card.addEventListener("mouseenter", function () {
@@ -597,9 +597,9 @@
 })();
 
 
-/* ══════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    APPLE CERTIFICATES EXPANDABLE DRAWERS & FILTERS
-══════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 (function () {
   window.toggleCertDrawer = function (drawerId) {
     var drawer = document.getElementById(drawerId);
@@ -629,29 +629,109 @@
     });
   };
 
-  // Also support hover expansion if preferred
-  document.addEventListener('DOMContentLoaded', function () {
-    var drawers = document.querySelectorAll('.cert-drawer');
-    drawers.forEach(function (drawer) {
-      drawer.addEventListener('mouseenter', function () {
-        drawer.classList.add('is-hovered');
-      });
-      drawer.addEventListener('mouseleave', function () {
-        drawer.classList.remove('is-hovered');
-      });
-    });
-  });
 })();
 
-  // Expansão e recolhimento perfeito no hover para todas as gavetas de certificados
-  (function initCertHover() {
-    var drawers = document.querySelectorAll('.cert-drawer');
-    drawers.forEach(function (drawer) {
-      drawer.addEventListener('mouseenter', function () {
-        drawer.classList.add('is-open');
-      });
-      drawer.addEventListener('mouseleave', function () {
-        drawer.classList.remove('is-open');
-      });
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   CERTIFICATE BAR CHART
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+(function () {
+  var canvas = document.getElementById("cert-particle-chart");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var values = [
+    { label: "Data Science", count: 8, color: "#1d4ed8", dark: "#1e40af" },
+    { label: "R", count: 12, color: "#0284c7", dark: "#0369a1" },
+    { label: "Python", count: 3, color: "#0f766e", dark: "#115e59" },
+    { label: "Eventos", count: 7, color: "#7c3aed", dark: "#6d28d9" },
+    { label: "Extensão", count: 2, color: "#64748b", dark: "#475569" },
+  ];
+  var width = 1;
+  var height = 220;
+  var startTime = performance.now();
+  var raf = null;
+  var running = false;
+
+  function resize() {
+    var rect = canvas.getBoundingClientRect();
+    width = rect.width || 800;
+    height = rect.height || 220;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function draw(now) {
+    ctx.clearRect(0, 0, width, height);
+    var bottom = height - 24;
+    var barArea = width - 18;
+    var barWidth = Math.min(92, barArea / values.length - 32);
+    var step = barArea / values.length;
+    var max = 12;
+
+    ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue("--field-line") || "rgba(15,23,42,.12)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(9, bottom);
+    ctx.lineTo(width - 9, bottom);
+    ctx.stroke();
+
+    var t = reduced ? 1 : Math.min(1, (now - startTime) / 900);
+    var ease = 1 - Math.pow(1 - t, 3);
+
+    values.forEach(function (item, i) {
+      var x = 9 + i * step + (step - barWidth) * 0.5;
+      var barHeight = (item.count / max) * (height - 58) * ease;
+      var y = bottom - barHeight;
+
+      var gradient = ctx.createLinearGradient(0, y, 0, bottom);
+      gradient.addColorStop(0, item.color);
+      gradient.addColorStop(1, item.dark);
+      ctx.fillStyle = gradient;
+      ctx.fillRect(x, y, barWidth, barHeight);
+
+      ctx.fillStyle = item.color;
+      ctx.globalAlpha = 0.18;
+      ctx.fillRect(x, y, barWidth, 5);
+      ctx.globalAlpha = 1;
+
+      ctx.font = "700 14px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--ink") || "#0f172a";
+      ctx.fillText(String(item.count), x + barWidth * 0.5, y - 10);
+
+      ctx.font = (width < 520 ? "500 10px" : "600 12px") + " Inter, sans-serif";
+      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--muted") || "#64748b";
+      ctx.fillText(item.label, x + barWidth * 0.5, bottom + 18);
     });
-  })();
+
+    if (!reduced) raf = requestAnimationFrame(draw);
+  }
+
+  function play() {
+    if (running) return;
+    running = true;
+    startTime = performance.now();
+    raf = requestAnimationFrame(draw);
+  }
+
+  function pause() {
+    running = false;
+    if (raf) cancelAnimationFrame(raf);
+  }
+
+  window.addEventListener("resize", function () {
+    resize();
+    draw(performance.now());
+  }, { passive: true });
+  resize();
+
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) play();
+      else pause();
+    }, { threshold: 0.2 });
+    observer.observe(canvas);
+  } else play();
+})();

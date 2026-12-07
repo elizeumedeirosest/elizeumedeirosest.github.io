@@ -3417,7 +3417,7 @@ html {
 /* Single-column cards (no image side) */
 
 /* Dark mode cards */
-.dark 
+.dark
 
 /* ── Carousel arrows ── */
 .proj-arrow {
@@ -4715,14 +4715,6 @@ body.dark #hero {
   color: rgba(255,255,255,0.5) !important;
 }
 
-/* ── Certificados: categoria hover expande (CSS hover) ── */
-/* Quando mouse está sobre o drawer-header, expandir body */
-.cert-drawer:not(.is-open) .cert-drawer-header:hover + .cert-drawer-body,
-.cert-drawer:not(.is-open) .cert-drawer-header:focus + .cert-drawer-body {
-  max-height: 2000px !important;
-  opacity: 1 !important;
-}
-
 /* ── ocard e proj-grid-ocard: hover lift igual projetos ── */
 .ocard:hover,
 .proj-grid-ocard:hover {
@@ -4853,19 +4845,288 @@ body.dark #hero {
   stroke: #ffffff !important;
   stroke-width: 2.5 !important;
 }
-.cert-drawer:hover .cert-drawer-chevron,
 .cert-drawer.is-open .cert-drawer-chevron {
   transform: rotate(180deg) !important;
   background: #1d4ed8 !important;
+}
+
+/* Portfolio redesign overrides */
+:root {
+  --field-line: rgba(15, 23, 42, 0.12);
+}
+
+body.dark {
+  --field-line: rgba(255, 255, 255, 0.12);
+}
+
+.hero-centered-content {
+  max-width: 52% !important;
+  width: 100%;
+  overflow: visible;
+  padding-top: clamp(18vh, 24vh, 28vh) !important;
+  padding-left: clamp(2rem, 7vw, 6.5rem) !important;
+}
+
+.hero-name {
+  max-width: none !important;
+  width: max-content !important;
+  font-size: clamp(3.5rem, 7vw, 6.8rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.055em !important;
+  text-transform: none !important;
+  white-space: nowrap;
+  overflow: visible !important;
+}
+
+.hero-name .decoder-text,
+.hero-name .decoder-blue {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.hero-title-block {
+  font-family: var(--sans) !important;
+  font-size: clamp(1.05rem, 1.45vw, 1.35rem) !important;
+  letter-spacing: -0.02em !important;
+}
+
+.hero-kicker {
+  display: none !important;
+}
+
+.hero-soc {
+  border-width: 1px;
+  border-color: var(--field-line);
+  background: color-mix(in srgb, var(--white) 82%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.hero-soc:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.stats-band {
+  border-top: 1px solid var(--field-line);
+  border-bottom: 1px solid var(--field-line);
+}
+
+.stats-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.sbox {
+  border-right: 1px solid var(--field-line);
+}
+
+.sobre-photo {
+  transform: none;
+}
+
+.photo-frame {
+  border: 0 !important;
+  border-radius: 14px;
+  box-shadow: 10px 12px 28px rgba(15, 23, 42, 0.035) !important;
+}
+
+.photo-inner {
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.outros-grid {
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 0.85rem !important;
+  padding-left: clamp(1rem, 3vw, 2.5rem) !important;
+  padding-right: clamp(1rem, 3vw, 2.5rem) !important;
+}
+
+.outros-grid .ocard,
+.outros-grid .ocard:nth-child(5n + 1),
+.outros-grid .ocard:nth-child(5n + 5) {
+  grid-column: auto !important;
+  min-height: 190px !important;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  box-shadow: none;
+  transform: none;
+}
+
+.outros-grid .ocard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(26, 58, 255, 0.22);
+  box-shadow: var(--sh-lg);
+}
+
+.project-wordmark {
+  width: min(150px, 58%);
+  height: 44px;
+  object-fit: contain;
+  object-position: left center;
+  display: block;
+}
+
+.project-wordmark-cassino {
+  width: min(210px, 72%);
+}
+
+.project-wordmark-estatgame {
+  width: min(190px, 68%);
+}
+
+.outros-grid .featured-project-card .ocard-num {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.outros-grid .featured-project-card .ocard-arrow-icon {
+  opacity: 1;
+  transform: none;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  pointer-events: none;
+}
+
+.outros-grid .featured-project-card .project-wordmark {
+  width: min(150px, 76%);
+  max-height: 52px;
+  height: 52px;
+  margin: 0.15rem 0 0.2rem;
+  object-position: left center;
+}
+
+.outros-grid .featured-project-card .project-wordmark:not(.project-wordmark-cassino):not(.project-wordmark-estatgame) {
+  width: 96px;
+  max-height: 32px;
+  height: 32px;
+  margin: 0.2rem 0 0.3rem;
+}
+
+.outros-grid .featured-project-card .project-wordmark-cassino {
+  width: min(210px, 84%);
+}
+
+.outros-grid .featured-project-card .project-wordmark-estatgame {
+  width: min(190px, 82%);
+}
+
+.pfeat-num {
+  font-size: 4.8rem !important;
+}
+
+.pfeat-num,
+.ocard-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.cert-drawer-title-row {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+
+.cert-drawer-title {
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.18;
+}
+
+#pub .sec-h {
+  max-width: none;
+  white-space: nowrap;
+}
+
+#pub .sec-h em {
+  display: inline;
+  white-space: nowrap;
+}
+
+.cert-particle-panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  min-height: 260px;
+  margin: -0.25rem 0 2rem;
+  border-bottom: 0;
+  overflow: visible;
+}
+
+.cert-particle-chart {
+  order: 2;
+  width: 100%;
+  height: 220px;
+  display: block;
+  border-bottom: 1px solid var(--field-line);
+}
+
+.retro-grid-wrap {
+  display: none !important;
+}
+
+@media (max-width: 1050px) {
+  .outros-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-centered-content {
+    max-width: 92% !important;
+  }
+
+  .hero-name {
+    width: 100% !important;
+    font-size: clamp(3.15rem, 14vw, 4.7rem) !important;
+  }
+
+  .photo-frame {
+    box-shadow: 6px 8px 20px rgba(15, 23, 42, 0.03) !important;
+  }
+
+  .outros-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #pub .sec-h,
+  #pub .sec-h em {
+    white-space: normal;
+  }
+
+  .cert-drawer-title {
+    white-space: normal;
+  }
+
+  .cert-particle-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .outros-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 /* Accordion Expand on Hover (like Tech Stack sk2-card) */
 .cert-drawer-body {
   display: grid !important;
   grid-template-rows: 0fr !important;
-  transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: grid-template-rows 0.55s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
-.cert-drawer:hover .cert-drawer-body,
 .cert-drawer.is-open .cert-drawer-body {
   grid-template-rows: 1fr !important;
 }
@@ -4874,7 +5135,6 @@ body.dark #hero {
   padding: 0 1.6rem !important;
   transition: padding 0.38s ease !important;
 }
-.cert-drawer:hover .cert-drawer-content,
 .cert-drawer.is-open .cert-drawer-content {
   padding: 0.5rem 1.6rem 1.6rem 1.6rem !important;
 }
@@ -5021,7 +5281,6 @@ body.dark #hero {
   grid-template-rows: 0fr !important;
   transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
-.cert-drawer:hover .cert-drawer-body,
 .cert-drawer.is-open .cert-drawer-body {
   grid-template-rows: 1fr !important;
 }
@@ -5034,7 +5293,6 @@ body.dark #hero {
   transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s !important;
   transform: rotate(0deg) !important;
 }
-.cert-drawer:hover .cert-drawer-chevron,
 .cert-drawer.is-open .cert-drawer-chevron {
   transform: rotate(180deg) !important;
   background: #1d4ed8 !important;
