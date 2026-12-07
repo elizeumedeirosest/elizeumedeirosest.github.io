@@ -4982,6 +4982,101 @@ body.dark {
   width: min(190px, 68%);
 }
 
+.project-wordmark-estatr,
+.project-wordmark-cassino,
+.project-wordmark-estatgame {
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+  max-height: none;
+  width: auto;
+  min-width: 0;
+  margin: 0.15rem 0 0.2rem;
+  white-space: nowrap;
+  font-family: Inter, Arial, sans-serif;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+  overflow: visible;
+  text-decoration: none;
+}
+
+.project-wordmark-estatr {
+  gap: 0;
+  font-size: 2rem;
+  letter-spacing: -0.06em;
+  color: #0f172a;
+}
+
+.project-wordmark-estatr b {
+  color: #0071e3;
+  font-weight: 800;
+}
+
+.project-wordmark-cassino {
+  gap: 0.28rem;
+  font-size: 1.18rem;
+  letter-spacing: -0.04em;
+  color: #0f172a;
+}
+
+.project-wordmark-cassino b {
+  color: #ef4444;
+  font-weight: 800;
+}
+
+.casino-mark {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border: 3px solid #0f172a;
+  border-radius: 50%;
+  position: relative;
+  background:
+    linear-gradient(45deg, transparent 46%, #0f172a 47%, #0f172a 53%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, #0f172a 47%, #0f172a 53%, transparent 54%);
+}
+
+.project-wordmark-estatgame {
+  gap: 0.28rem;
+  font-size: 1.22rem;
+  letter-spacing: -0.055em;
+  color: #0f172a;
+}
+
+.project-wordmark-estatgame b {
+  color: #eab308;
+  font-weight: 800;
+}
+
+body.dark .project-wordmark-estatr {
+  color: #f8fafc;
+}
+
+body.dark .project-wordmark-cassino {
+  color: #f8fafc;
+}
+
+body.dark .project-wordmark-estatgame {
+  color: #f8fafc;
+}
+
+body.dark .casino-mark {
+  border-color: #f8fafc;
+  background:
+    linear-gradient(45deg, transparent 46%, #f8fafc 47%, #f8fafc 53%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, #f8fafc 47%, #f8fafc 53%, transparent 54%);
+}
+
+.estatgame-mark {
+  width: 24px;
+  height: 18px;
+  flex: 0 0 24px;
+  clip-path: polygon(22% 100%, 34% 35%, 66% 35%, 78% 100%);
+  border: 3px solid #eab308;
+  background: rgba(234, 179, 8, 0.12);
+}
+
 .outros-grid .featured-project-card .ocard-num {
   font-size: 2.2rem;
   line-height: 1;
