@@ -5049,16 +5049,13 @@ body.dark {
   font-weight: 800;
 }
 
-body.dark .project-wordmark-estatr {
-  color: #f8fafc;
-}
-
-body.dark .project-wordmark-cassino {
-  color: #f8fafc;
-}
-
-body.dark .project-wordmark-estatgame {
-  color: #f8fafc;
+body.dark .project-wordmark-estatr,
+body.dark .project-wordmark-estatr span,
+body.dark .project-wordmark-cassino,
+body.dark .project-wordmark-cassino > span:not(.casino-mark),
+body.dark .project-wordmark-estatgame,
+body.dark .project-wordmark-estatgame > span:not(.estatgame-mark) {
+  color: #f8fafc !important;
 }
 
 body.dark .casino-mark {
