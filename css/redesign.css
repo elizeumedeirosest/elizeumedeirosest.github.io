@@ -916,22 +916,23 @@ body.dark .sec-h em {
   color: var(--blue) !important;
 }
 
-/* ── 8. SOBRE (foto grande à esquerda com degradê | descrição + ficha) ── */
+/* ── 8. SOBRE (foto emoldurada à esquerda | texto à direita) ───── */
 #sobre {
   position: relative;
-  padding: 0 !important;
+  padding: clamp(4.5rem, 8.5vw, 7.25rem) 0 !important;
   background: var(--white) !important;
-  overflow: hidden;
 }
 .sobre-grid {
   display: grid !important;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr) !important;
-  gap: 0 !important;
-  align-items: stretch !important;
+  grid-template-columns: clamp(240px, 30vw, 380px) minmax(0, 600px) !important;
+  justify-content: space-between !important;
+  column-gap: clamp(2rem, 4.5vw, 4.5rem) !important;
+  row-gap: 0 !important;
+  align-items: center !important;
   width: 100% !important;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
+  max-width: var(--shell) !important;
+  margin: 0 auto !important;
+  padding: 0 var(--gutter) !important;
 }
 .sobre-photo {
   position: relative;
@@ -939,45 +940,39 @@ body.dark .sec-h em {
   margin: 0;
   width: 100%;
   max-width: none;
-  height: 100%;
-  min-height: clamp(560px, 78vh, 860px);
-  align-self: stretch;
+  height: auto;
+  min-height: 0;
+  align-self: center;
+  justify-self: start;
+  padding: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 1px 2px rgba(21, 24, 29, 0.05),
+    0 24px 48px -32px rgba(21, 24, 29, 0.38);
   overflow: hidden;
 }
 .sobre-photo img {
-  position: absolute;
-  inset: 0;
+  position: static;
+  inset: auto;
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   aspect-ratio: auto;
-  object-fit: cover;
-  object-position: 50% 18%;
+  object-fit: contain;
+  object-position: 50% 50%;
+  border-radius: 1px;
 }
-/* Degradê: a foto ocupa o lado esquerdo da seção e se dissolve no papel
-   bem antes da coluna de texto, sem encostar na leitura. */
 .sobre-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    to right,
-    rgba(242, 239, 232, 0) 0%,
-    rgba(242, 239, 232, 0) 28%,
-    rgba(242, 239, 232, 0.26) 46%,
-    rgba(242, 239, 232, 0.68) 64%,
-    rgba(242, 239, 232, 0.95) 79%,
-    var(--white) 87%
-  );
+  content: none;
 }
 .sobre-content {
   position: relative;
   z-index: 1;
   min-width: 0;
   align-self: center;
-  padding: clamp(3.25rem, 6.5vw, 5.5rem) var(--gutter)
-    clamp(3.25rem, 6.5vw, 5.5rem) clamp(2rem, 4.5vw, 5.5rem);
+  padding: 0;
 }
 .sobre-title {
   margin: 0 0 clamp(1.3rem, 2.4vw, 1.9rem);
@@ -1010,7 +1005,7 @@ body.dark .sobre-body {
   color: #3b404a !important;
   text-align: justify !important;
   text-justify: inter-word;
-  text-indent: 0 !important;
+  text-indent: 1.5em !important;
   hyphens: auto;
   -webkit-hyphens: auto;
 }
@@ -1818,26 +1813,19 @@ body.dark .foot-copy {
   }
   .sobre-grid {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 0 !important;
+    justify-content: stretch !important;
+    row-gap: 2rem !important;
+    align-items: start !important;
   }
   .sobre-photo {
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 5 / 4.2;
-  }
-  .sobre-photo img {
-    object-position: 50% 14%;
-  }
-  .sobre-photo::after {
-    background: linear-gradient(
-      to top,
-      var(--white) 0%,
-      rgba(242, 239, 232, 0.6) 14%,
-      rgba(242, 239, 232, 0) 44%
-    );
+    width: min(100%, 300px);
+    max-width: 300px;
+    margin: 0 auto;
+    justify-self: center;
+    padding: 8px;
   }
   .sobre-content {
-    padding: 1.65rem var(--gutter) clamp(3rem, 8vw, 4.25rem);
+    padding: 0 !important;
   }
   .comp-inner {
     grid-template-columns: minmax(0, 1fr);
