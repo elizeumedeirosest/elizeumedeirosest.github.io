@@ -639,12 +639,14 @@
   if (!canvas) return;
   var ctx = canvas.getContext("2d");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Paleta: um acento (cobalto) + rampa neutra de tinta (30%),
+     lida das variáveis CSS para acompanhar o tema claro/escuro. */
   var values = [
-    { label: "Data Science", count: 8, color: "#1d4ed8", dark: "#1e40af" },
-    { label: "R", count: 12, color: "#0284c7", dark: "#0369a1" },
-    { label: "Python", count: 3, color: "#0f766e", dark: "#115e59" },
-    { label: "Eventos", count: 7, color: "#7c3aed", dark: "#6d28d9" },
-    { label: "Extensão", count: 2, color: "#64748b", dark: "#475569" },
+    { label: "Data Science", count: 8 },
+    { label: "R", count: 12 },
+    { label: "Python", count: 3 },
+    { label: "Eventos", count: 7 },
+    { label: "Extensão", count: 2 },
   ];
   var width = 1;
   var height = 220;
@@ -662,70 +664,90 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function draw(now) {
+  function paint(ease) {
+    var cs = getComputedStyle(document.body);
+    var palette = [1, 2, 3, 4, 5].map(function (n) {
+      return cs.getPropertyValue("--chart-" + n).trim();
+    });
+    var ink = cs.getPropertyValue("--ink").trim() || "#15181d";
+    var muted = cs.getPropertyValue("--muted").trim() || "#5b6270";
+    var line = cs.getPropertyValue("--field-line").trim() || "rgba(21,24,29,.16)";
+
     ctx.clearRect(0, 0, width, height);
     var bottom = height - 24;
     var barArea = width - 18;
-    var barWidth = Math.min(92, barArea / values.length - 32);
+    var barWidth = Math.min(88, barArea / values.length - 32);
     var step = barArea / values.length;
     var max = 12;
 
-    ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue("--field-line") || "rgba(15,23,42,.12)";
+    ctx.strokeStyle = line;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(9, bottom);
     ctx.lineTo(width - 9, bottom);
     ctx.stroke();
 
-    var t = reduced ? 1 : Math.min(1, (now - startTime) / 900);
-    var ease = 1 - Math.pow(1 - t, 3);
-
     values.forEach(function (item, i) {
       var x = 9 + i * step + (step - barWidth) * 0.5;
       var barHeight = (item.count / max) * (height - 58) * ease;
       var y = bottom - barHeight;
 
-      var gradient = ctx.createLinearGradient(0, y, 0, bottom);
-      gradient.addColorStop(0, item.color);
-      gradient.addColorStop(1, item.dark);
-      ctx.fillStyle = gradient;
+      ctx.fillStyle = palette[i] || ink;
       ctx.fillRect(x, y, barWidth, barHeight);
 
-      ctx.fillStyle = item.color;
-      ctx.globalAlpha = 0.18;
-      ctx.fillRect(x, y, barWidth, 5);
-      ctx.globalAlpha = 1;
-
-      ctx.font = "700 14px Inter, sans-serif";
+      ctx.font = '600 ' + (width < 520 ? 10 : 12) + 'px "JetBrains Mono", ui-monospace, monospace';
       ctx.textAlign = "center";
-      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--ink") || "#0f172a";
+      ctx.fillStyle = ink;
       ctx.fillText(String(item.count), x + barWidth * 0.5, y - 10);
 
       ctx.font = (width < 520 ? "500 10px" : "600 12px") + " Inter, sans-serif";
-      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--muted") || "#64748b";
+      ctx.fillStyle = muted;
       ctx.fillText(item.label, x + barWidth * 0.5, bottom + 18);
     });
+  }
 
-    if (!reduced) raf = requestAnimationFrame(draw);
+  function draw(now) {
+    var t = reduced ? 1 : Math.min(1, (now - startTime) / 900);
+    var ease = 1 - Math.pow(1 - t, 3);
+    paint(ease);
+    if (!reduced && t < 1) {
+      raf = requestAnimationFrame(draw);
+    } else {
+      raf = null;
+      running = false;
+    }
   }
 
   function play() {
     if (running) return;
     running = true;
     startTime = performance.now();
+    if (reduced) {
+      paint(1);
+      running = false;
+      return;
+    }
     raf = requestAnimationFrame(draw);
   }
 
   function pause() {
     running = false;
     if (raf) cancelAnimationFrame(raf);
+    raf = null;
   }
 
   window.addEventListener("resize", function () {
     resize();
-    draw(performance.now());
+    if (!running) paint(1);
   }, { passive: true });
   resize();
+
+  /* Recolore o gráfico ao alternar tema (claro/escuro) sem animar de novo */
+  if ("MutationObserver" in window) {
+    new MutationObserver(function () {
+      if (!running) paint(1);
+    }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  }
 
   if ("IntersectionObserver" in window) {
     var observer = new IntersectionObserver(function (entries) {
