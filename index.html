@@ -65,7 +65,7 @@
     />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/refresh.css" />
-    <link rel="stylesheet" href="css/redesign.css?v=6" />
+    <link rel="stylesheet" href="css/redesign.css?v=7" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <script>
       /* Tema único: limpa qualquer preferência antiga de tema escuro
@@ -638,103 +638,211 @@
           <p class="kicker kicker--dark"><span class="kicker-dash" aria-hidden="true"></span>Competências</p>
           <h2 class="comp-h">Skillset</h2>
           <p class="comp-desc">
-            Competências em Estatística, Ciência de Dados e Programação, sintetizadas em oito grupos de habilidades.
+            Visão geral das minhas competências em Estatística, Ciência de Dados e Programação, desenvolvidas por meio da minha formação acadêmica, pesquisa científica e experiências práticas.
           </p>
         </div>
         <div>
-        <figure class="skx" id="skillChart">
-          <div class="skx-chart">
-            <div class="skx-body">
-              <div class="skx-axis" aria-hidden="true">
-                <div class="skx-axis-scale"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+          <div class="skill-bars" id="skillBars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <polyline points="8 6 3 12 8 18" />
+                  <polyline points="16 6 21 12 16 18" /></svg
+                >Programação
               </div>
-              <div class="skx-cols" role="group" aria-label="Competências por grupo, em barras agrupadas">
-          <div class="skx-col" data-group="Programação">
-            <span class="skx-val" aria-hidden="true"><i>média</i><b>86%</b></span>
-            <div class="skx-bararea">
-              <div class="skx-stack" style="--d:0ms">
-                <button type="button" class="skx-seg" data-i="0" data-group="Programação" data-skill="R" data-value="98%" aria-label="R: 98% — grupo Programação" style="--h:98%"><span class="skx-seg-pct" aria-hidden="true">98%</span></button>
-                <button type="button" class="skx-seg" data-i="1" data-group="Programação" data-skill="Python" data-value="89%" aria-label="Python: 89% — grupo Programação" style="--h:89%"><span class="skx-seg-pct" aria-hidden="true">89%</span></button>
-                <button type="button" class="skx-seg" data-i="2" data-group="Programação" data-skill="SQL" data-value="71%" aria-label="SQL: 71% — grupo Programação" style="--h:71%"><span class="skx-seg-pct" aria-hidden="true">71%</span></button>
+              <span class="skill-bar-pct">97.5%</span>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-w="97.5"></div>
               </div>
             </div>
-            <span class="skx-label">Programação</span>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <line x1="8" y1="12" x2="16" y2="12" />
+                  <line x1="8" y1="8" x2="16" y2="8" />
+                  <line x1="8" y1="16" x2="13" y2="16" /></svg
+                >Estatística Descritiva
+              </div>
+              <span class="skill-bar-pct">99%</span>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-w="99"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <rect x="5" y="5" width="14" height="14" rx="2" />
+                  <circle cx="9" cy="9" r="1" />
+                  <circle cx="15" cy="15" r="1" />
+                  <circle cx="9" cy="15" r="1" />
+                  <circle cx="15" cy="9" r="1" /></svg
+                >Probabilidade
+              </div>
+              <span class="skill-bar-pct">88%</span>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-w="88"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <circle cx="8" cy="8" r="3" />
+                  <circle cx="16" cy="8" r="3" />
+                  <circle cx="12" cy="16" r="3" /></svg
+                >Amostragem
+              </div>
+              <span class="skill-bar-pct">90%</span>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-w="90"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M4 18h16" />
+                  <path d="M8 18V8" />
+                  <path d="M16 18V6" />
+                  <line x1="8" y1="8" x2="16" y2="6" /></svg
+                >Inferência Estatística
+              </div>
+              <span class="skill-bar-pct">93%</span>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-w="93"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M9 3v9L3 20h18L15 12V3" />
+                  <line x1="9" y1="3" x2="15" y2="3" /></svg
+                >Experimentação Estatística
+              </div>
+              <span class="skill-bar-pct">96%</span>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-w="96"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <polyline points="4 20 8 14 12 16 16 8 20 4" />
+                  <line x1="4" y1="20" x2="20" y2="20" /></svg
+                >Regressão
+              </div>
+              <span class="skill-bar-pct">96%</span>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-w="96"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="6" r="3" />
+                  <circle cx="18" cy="18" r="3" />
+                  <line x1="9" y1="12" x2="15" y2="7.5" />
+                  <line x1="9" y1="12" x2="15" y2="16.5" /></svg
+                >Análise Multivariada
+              </div>
+              <span class="skill-bar-pct">86%</span>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-w="86"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M2 12 Q5 6 8 12 Q11 18 14 12 Q17 6 20 12" />
+                  <line x1="2" y1="20" x2="22" y2="20" /></svg
+                >Séries Temporais
+              </div>
+              <span class="skill-bar-pct">94%</span>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-w="94"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <rect x="3" y="11" width="5" height="9" />
+                  <rect x="9.5" y="6" width="5" height="14" />
+                  <rect x="16" y="3" width="5" height="17" /></svg
+                >Aprendizado de Máquina
+              </div>
+              <span class="skill-bar-pct">93%</span>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-w="93"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" />
+                  <circle cx="12" cy="10" r="2.5" /></svg
+                >Análise Espacial
+              </div>
+              <span class="skill-bar-pct">92%</span>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-w="92"></div>
+              </div>
+            </div>
           </div>
-          <div class="skx-col" data-group="Fundamentos Estatísticos">
-            <span class="skx-val" aria-hidden="true"><i>média</i><b>92,3%</b></span>
-            <div class="skx-bararea">
-              <div class="skx-stack" style="--d:70ms">
-                <button type="button" class="skx-seg" data-i="0" data-group="Fundamentos Estatísticos" data-skill="Estatística Descritiva" data-value="99%" aria-label="Estatística Descritiva: 99% — grupo Fundamentos Estatísticos" style="--h:99%"><span class="skx-seg-pct" aria-hidden="true">99%</span></button>
-                <button type="button" class="skx-seg" data-i="1" data-group="Fundamentos Estatísticos" data-skill="Amostragem" data-value="90%" aria-label="Amostragem: 90% — grupo Fundamentos Estatísticos" style="--h:90%"><span class="skx-seg-pct" aria-hidden="true">90%</span></button>
-                <button type="button" class="skx-seg" data-i="2" data-group="Fundamentos Estatísticos" data-skill="Probabilidade" data-value="88%" aria-label="Probabilidade: 88% — grupo Fundamentos Estatísticos" style="--h:88%"><span class="skx-seg-pct" aria-hidden="true">88%</span></button>
-              </div>
-            </div>
-            <span class="skx-label">Fundamentos Estatísticos</span>
-          </div>
-          <div class="skx-col" data-group="Inferência Estatística">
-            <span class="skx-val" aria-hidden="true"><i>média</i><b>87%</b></span>
-            <div class="skx-bararea">
-              <div class="skx-stack" style="--d:140ms">
-                <button type="button" class="skx-seg" data-i="0" data-group="Inferência Estatística" data-skill="Inferência Clássica" data-value="93%" aria-label="Inferência Clássica: 93% — grupo Inferência Estatística" style="--h:93%"><span class="skx-seg-pct" aria-hidden="true">93%</span></button>
-                <button type="button" class="skx-seg" data-i="1" data-group="Inferência Estatística" data-skill="Inferência Bayesiana" data-value="81%" aria-label="Inferência Bayesiana: 81% — grupo Inferência Estatística" style="--h:81%"><span class="skx-seg-pct" aria-hidden="true">81%</span></button>
-              </div>
-            </div>
-            <span class="skx-label">Inferência Estatística</span>
-          </div>
-          <div class="skx-col" data-group="Modelagem Preditiva">
-            <span class="skx-val" aria-hidden="true"><i>média</i><b>94,5%</b></span>
-            <div class="skx-bararea">
-              <div class="skx-stack" style="--d:210ms">
-                <button type="button" class="skx-seg" data-i="0" data-group="Modelagem Preditiva" data-skill="Regressão" data-value="96%" aria-label="Regressão: 96% — grupo Modelagem Preditiva" style="--h:96%"><span class="skx-seg-pct" aria-hidden="true">96%</span></button>
-                <button type="button" class="skx-seg" data-i="1" data-group="Modelagem Preditiva" data-skill="Aprendizado de Máquina" data-value="93%" aria-label="Aprendizado de Máquina: 93% — grupo Modelagem Preditiva" style="--h:93%"><span class="skx-seg-pct" aria-hidden="true">93%</span></button>
-              </div>
-            </div>
-            <span class="skx-label">Modelagem Preditiva</span>
-          </div>
-          <div class="skx-col" data-group="Experimentação Estatística">
-            <span class="skx-val" aria-hidden="true"><i>média</i><b>96%</b></span>
-            <div class="skx-bararea">
-              <div class="skx-stack" style="--d:280ms">
-                <button type="button" class="skx-seg" data-i="0" data-group="Experimentação Estatística" data-skill="Experimentação Estatística" data-value="96%" aria-label="Experimentação Estatística: 96% — grupo Experimentação Estatística" style="--h:96%"><span class="skx-seg-pct" aria-hidden="true">96%</span></button>
-              </div>
-            </div>
-            <span class="skx-label">Experimentação Estatística</span>
-          </div>
-          <div class="skx-col" data-group="Séries Temporais">
-            <span class="skx-val" aria-hidden="true"><i>média</i><b>94%</b></span>
-            <div class="skx-bararea">
-              <div class="skx-stack" style="--d:350ms">
-                <button type="button" class="skx-seg" data-i="0" data-group="Séries Temporais" data-skill="Séries Temporais" data-value="94%" aria-label="Séries Temporais: 94% — grupo Séries Temporais" style="--h:94%"><span class="skx-seg-pct" aria-hidden="true">94%</span></button>
-              </div>
-            </div>
-            <span class="skx-label">Séries Temporais</span>
-          </div>
-          <div class="skx-col" data-group="Estatística Espacial">
-            <span class="skx-val" aria-hidden="true"><i>média</i><b>92%</b></span>
-            <div class="skx-bararea">
-              <div class="skx-stack" style="--d:420ms">
-                <button type="button" class="skx-seg" data-i="0" data-group="Estatística Espacial" data-skill="Estatística Espacial" data-value="92%" aria-label="Estatística Espacial: 92% — grupo Estatística Espacial" style="--h:92%"><span class="skx-seg-pct" aria-hidden="true">92%</span></button>
-              </div>
-            </div>
-            <span class="skx-label">Estatística Espacial</span>
-          </div>
-          <div class="skx-col" data-group="Análise Multivariada">
-            <span class="skx-val" aria-hidden="true"><i>média</i><b>86%</b></span>
-            <div class="skx-bararea">
-              <div class="skx-stack" style="--d:490ms">
-                <button type="button" class="skx-seg" data-i="0" data-group="Análise Multivariada" data-skill="Análise Multivariada" data-value="86%" aria-label="Análise Multivariada: 86% — grupo Análise Multivariada" style="--h:86%"><span class="skx-seg-pct" aria-hidden="true">86%</span></button>
-              </div>
-            </div>
-            <span class="skx-label">Análise Multivariada</span>
-          </div>
-              </div>
-            </div>
-            <div class="skx-tip" aria-hidden="true">
-              <span class="skx-tip-group"></span>
-              <span class="skx-tip-row"><span class="skx-tip-skill"></span><b class="skx-tip-val"></b></span>
-            </div>
-          </div>
-        </figure>
         </div>
       </div>
     </section>
