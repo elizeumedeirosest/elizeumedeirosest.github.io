@@ -532,16 +532,6 @@
     var indexEl = document.getElementById("pjRailIndex");
     var fillEl = document.getElementById("pjRailFill");
 
-    /* Mede o comprimento real de cada traço para desenhar os SVGs. */
-    timeline.querySelectorAll(".pj-draw").forEach(function (el) {
-      try {
-        if (typeof el.getTotalLength === "function") {
-          var len = Math.ceil(el.getTotalLength());
-          if (len > 0) el.style.setProperty("--len", String(len + 2));
-        }
-      } catch (e) {}
-    });
-
     timeline.classList.add("pj-ready");
 
     if ("IntersectionObserver" in window) {
