@@ -365,6 +365,269 @@
     update();
   })();
 
+  /* RD14:JS:START */
+  /* ── Skillset: gráfico de barras empilhadas (hover, foco e toque) ── */
+  (function initSkillChart() {
+    var chart = document.getElementById("skillChart");
+    if (!chart) return;
+    var plot = chart.querySelector(".skx-chart");
+    var tip = chart.querySelector(".skx-tip");
+    var tipGroup = chart.querySelector(".skx-tip-group");
+    var tipSkill = chart.querySelector(".skx-tip-skill");
+    var tipVal = chart.querySelector(".skx-tip-val");
+    var cols = Array.prototype.slice.call(chart.querySelectorAll(".skx-col"));
+    var segs = Array.prototype.slice.call(chart.querySelectorAll(".skx-seg"));
+    var hot = null;
+    var pinned = null;
+    var lastPointer = "mouse";
+
+    chart.classList.add("skx-ready");
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      chart.classList.add("is-in");
+    } else {
+      var io = new IntersectionObserver(
+        function (entries) {
+          if (entries[0].isIntersecting) {
+            chart.classList.add("is-in");
+            io.disconnect();
+          }
+        },
+        { threshold: 0.25 },
+      );
+      io.observe(chart);
+    }
+
+    function place(x, y, seg) {
+      if (!tip || !plot) return;
+      var box = plot.getBoundingClientRect();
+      var tw = tip.offsetWidth;
+      var th = tip.offsetHeight;
+      var left;
+      var top;
+      if (x === null || y === null) {
+        var r = seg.getBoundingClientRect();
+        left = r.left - box.left + r.width / 2 - tw / 2;
+        top = r.top - box.top - th - 8;
+        if (top < 4) top = r.bottom - box.top + 8;
+      } else {
+        left = x - box.left + 14;
+        top = y - box.top - th - 10;
+      }
+      left = Math.max(4, Math.min(box.width - tw - 4, left));
+      top = Math.max(4, Math.min(box.height - th - 4, top));
+      tip.style.transform =
+        "translate(" + Math.round(left) + "px," + Math.round(top) + "px)";
+    }
+
+    function clearHot() {
+      if (hot) {
+        hot.classList.remove("is-hot");
+        hot = null;
+      }
+      cols.forEach(function (c) {
+        c.classList.remove("is-active");
+      });
+      if (tip) tip.classList.remove("is-on");
+    }
+
+    function show(seg, x, y) {
+      if (!tip || !seg) return;
+      if (hot && hot !== seg) hot.classList.remove("is-hot");
+      hot = seg;
+      seg.classList.add("is-hot");
+      var col = seg.closest ? seg.closest(".skx-col") : null;
+      cols.forEach(function (c) {
+        c.classList.toggle("is-active", c === col);
+      });
+      if (tipGroup) tipGroup.textContent = seg.getAttribute("data-group") || "";
+      if (tipSkill) tipSkill.textContent = seg.getAttribute("data-skill") || "";
+      if (tipVal) tipVal.textContent = seg.getAttribute("data-value") || "";
+      tip.classList.add("is-on");
+      place(x, y, seg);
+    }
+
+    chart.addEventListener("pointerdown", function (e) {
+      lastPointer = e.pointerType || "mouse";
+      if (e.pointerType === "touch" && !(e.target.closest && e.target.closest(".skx-seg"))) {
+        pinned = null;
+        clearHot();
+      }
+    });
+
+    chart.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var seg = e.target.closest ? e.target.closest(".skx-seg") : null;
+      if (!seg) {
+        if (!pinned && document.activeElement !== hot) clearHot();
+        return;
+      }
+      pinned = null;
+      show(seg, e.clientX, e.clientY);
+    });
+
+    chart.addEventListener("pointerleave", function () {
+      if (!pinned && document.activeElement !== hot) clearHot();
+    });
+
+    chart.addEventListener("click", function (e) {
+      var seg = e.target.closest ? e.target.closest(".skx-seg") : null;
+      if (!seg) {
+        pinned = null;
+        clearHot();
+        return;
+      }
+      if (lastPointer === "touch") {
+        if (pinned === seg) {
+          pinned = null;
+          clearHot();
+          return;
+        }
+        pinned = seg;
+        show(seg, e.clientX, e.clientY);
+      } else if (e.detail === 0) {
+        show(seg, null, null);
+      }
+    });
+
+    segs.forEach(function (seg) {
+      seg.addEventListener("focus", function () {
+        if (!pinned) show(seg, null, null);
+      });
+      seg.addEventListener("blur", function () {
+        if (!pinned && hot === seg) clearHot();
+      });
+    });
+
+    chart.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        pinned = null;
+        clearHot();
+        if (
+          document.activeElement &&
+          document.activeElement.classList &&
+          document.activeElement.classList.contains("skx-seg")
+        ) {
+          document.activeElement.blur();
+        }
+      }
+    });
+
+    document.addEventListener("pointerdown", function (e) {
+      if (pinned && !chart.contains(e.target)) {
+        pinned = null;
+        clearHot();
+      }
+    });
+  })();
+
+  /* ── Projetos em destaque: painel do número ativo + revelação ── */
+  (function initFeaturedIndex() {
+    var timeline = document.getElementById("pjTimeline");
+    if (!timeline) return;
+    var items = Array.prototype.slice.call(timeline.querySelectorAll(".pj-item"));
+    if (!items.length) return;
+    var rail = timeline.querySelector(".pj-rail");
+    var numEl = document.getElementById("pjRailNum");
+    var titleEl = document.getElementById("pjRailTitle");
+    var indexEl = document.getElementById("pjRailIndex");
+    var fillEl = document.getElementById("pjRailFill");
+
+    /* Mede o comprimento real de cada traço para desenhar os SVGs. */
+    timeline.querySelectorAll(".pj-draw").forEach(function (el) {
+      try {
+        if (typeof el.getTotalLength === "function") {
+          var len = Math.ceil(el.getTotalLength());
+          if (len > 0) el.style.setProperty("--len", String(len + 2));
+        }
+      } catch (e) {}
+    });
+
+    timeline.classList.add("pj-ready");
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              en.target.classList.add("is-visible");
+              io.unobserve(en.target);
+            }
+          });
+        },
+        { threshold: 0.06, rootMargin: "0px 0px -6% 0px" },
+      );
+      items.forEach(function (it) {
+        io.observe(it);
+      });
+      window.requestAnimationFrame(function () {
+        items.forEach(function (it) {
+          var r = it.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.96) it.classList.add("is-visible");
+        });
+      });
+    } else {
+      items.forEach(function (it) {
+        it.classList.add("is-visible");
+      });
+    }
+
+    if (!rail || !numEl || !titleEl) return;
+    var active = -1;
+    var ticking = false;
+
+    function pad(n) {
+      return n < 10 ? "0" + n : String(n);
+    }
+
+    function setActive(i) {
+      if (i === active) return;
+      var hadPrevious = active !== -1;
+      active = i;
+      items.forEach(function (it, idx) {
+        it.classList.toggle("is-active", idx === i);
+      });
+      var item = items[i];
+      numEl.textContent = item.getAttribute("data-num") || pad(i + 1);
+      titleEl.textContent = item.getAttribute("data-short") || "";
+      if (indexEl) indexEl.textContent = pad(i + 1);
+      if (rail && hadPrevious && !reduceMotion) {
+        rail.classList.remove("is-swap");
+        void rail.offsetWidth;
+        rail.classList.add("is-swap");
+      }
+    }
+
+    function update() {
+      ticking = false;
+      var ref = window.innerHeight * 0.42;
+      var idx = 0;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].getBoundingClientRect().top <= ref) idx = i;
+        else break;
+      }
+      setActive(idx);
+      if (fillEl) {
+        var firstTop = items[0].getBoundingClientRect().top;
+        var last = items[items.length - 1].getBoundingClientRect();
+        var span = Math.max(1, last.bottom - firstTop);
+        var ratio = (ref - firstTop) / span;
+        ratio = Math.max(1 / items.length, Math.min(1, ratio));
+        fillEl.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      }
+    }
+
+    function requestUpdate() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate, { passive: true });
+    update();
+  })();
+  /* RD14:JS:END */
+
   /* ── Marca o documento como aprimorado (ganchos opcionais de CSS) ── */
   document.documentElement.classList.add("refresh-ready");
 })();
